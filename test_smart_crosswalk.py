@@ -26,6 +26,14 @@ class TestSmartCrosswalk(unittest.TestCase):
     def test_no_pedestrian(self, mock_input):
         self.assertFalse(self.crosswalk.check_pedestrian_presence())
 
+    @patch.object(GPIO, "input", return_value=GPIO.LOW)
+    def test_button_pressed(self, mock_input):
+        self.assertTrue(self.crosswalk.is_button_pressed())
+        mock_input.assert_called_once_with(16)
+
+    @patch.object(GPIO, "input", return_value=GPIO.HIGH)
+    def test_button_not_pressed(self, mock_input):
+        self.assertFalse(self.crosswalk.is_button_pressed())
 
 if __name__ == "__main__":
     unittest.main()

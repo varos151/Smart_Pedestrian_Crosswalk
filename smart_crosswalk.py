@@ -35,6 +35,8 @@ class SmartCrosswalk:
         User Story 1: Turns the warning LED on Pin 12 ON or OFF and updates self.beacon_on.
         Raises SmartCrosswalkError if state is not a boolean.
         """
+        if not isinstance(state, bool):  # FIXED: the docstring requires this check
+            raise SmartCrosswalkError(f"Beacon state must be a bool, got {state!r}")
         if state == True:
             GPIO.output(self.LED_PIN, GPIO.HIGH)
         else:
@@ -61,6 +63,12 @@ class SmartCrosswalk:
         User Story 3: Checks whether the manual button on Pin 16 is pressed (GPIO.LOW).
         Raises SmartCrosswalkError on invalid pin readings.
         """
+        reading = GPIO.input(self.BUTTON_PIN)
+        if reading == GPIO.LOW:  # pull-up: pressed pulls the pin to ground
+            return True
+        if reading == GPIO.HIGH:
+            return False
+        raise SmartCrosswalkError(f"Invalid button reading on pin {self.BUTTON_PIN}: {reading!r}")
         pass
 
     def activate_manual_beacon(self) -> None:
