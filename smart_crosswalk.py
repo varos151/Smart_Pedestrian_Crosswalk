@@ -35,6 +35,11 @@ class SmartCrosswalk:
         User Story 1: Turns the warning LED on Pin 12 ON or OFF and updates self.beacon_on.
         Raises SmartCrosswalkError if state is not a boolean.
         """
+        if state == True:
+            GPIO.output(self.LED_PIN, GPIO.HIGH)
+        else:
+            GPIO.output(self.LED_PIN, GPIO.LOW)
+        self.beacon_on = state
         pass
 
     def check_pedestrian_presence(self) -> bool:
