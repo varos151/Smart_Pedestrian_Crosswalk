@@ -89,6 +89,10 @@ class SmartCrosswalk:
         """
         User Story 4: Polls the manual button and updates the LED based on PIR presence.
         """
+        if self.is_button_pressed():
+            self.activate_manual_beacon()
+        else:
+            self.set_beacon(self.check_pedestrian_presence())
         pass
 
     def cleanup(self) -> None:
