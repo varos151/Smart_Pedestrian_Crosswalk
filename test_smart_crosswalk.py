@@ -17,5 +17,15 @@ class TestSmartCrosswalk(unittest.TestCase):
         mock_output.assert_called_once_with(12, GPIO.HIGH)
         self.assertTrue(self.crosswalk.beacon_on)
 
+    @patch.object(GPIO, "input", return_value=GPIO.HIGH)
+    def test_pedestrian_detected(self, mock_input):
+        self.assertTrue(self.crosswalk.check_pedestrian_presence())
+        mock_input.assert_called_once_with(13)
+
+    @patch.object(GPIO, "input", return_value=GPIO.LOW)
+    def test_no_pedestrian(self, mock_input):
+        self.assertFalse(self.crosswalk.check_pedestrian_presence())
+
+
 if __name__ == "__main__":
     unittest.main()
