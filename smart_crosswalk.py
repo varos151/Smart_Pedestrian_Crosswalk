@@ -64,7 +64,7 @@ class SmartCrosswalk:
         Raises SmartCrosswalkError on invalid pin readings.
         """
         reading = GPIO.input(self.BUTTON_PIN)
-        if reading == GPIO.LOW:  # pull-up: pressed pulls the pin to ground
+        if reading == GPIO.LOW:
             return True
         if reading == GPIO.HIGH:
             return False
@@ -76,6 +76,13 @@ class SmartCrosswalk:
         User Story 3: If the manual button is pressed, turns the LED ON for 10 seconds
         without checking the PIR sensor, then turns it OFF.
         """
+        if not self.is_button_pressed():
+            return
+        self.set_beacon(True)
+        try:
+            time.sleep(self.MANUAL_DURATION)
+        finally:
+            self.set_beacon(False)
         pass
 
     def manage_crosswalk(self) -> None:
